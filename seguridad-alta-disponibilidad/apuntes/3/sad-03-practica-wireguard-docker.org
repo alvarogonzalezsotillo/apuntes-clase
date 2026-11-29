@@ -205,7 +205,7 @@ Se entregará un documento (=PDF=, =ODT=, =DOCX=) con la siguiente información 
 - *Configuración VPN:* Captura del panel web de /wg-easy/ con el cliente creado y/o captura del cliente /WireGuard/ conectado.
 
 El profesor comprobará la práctica el dia indicado en el ordenador del alumno (50%):
-- *Comprobaciones:* Mostrando la página personalizada de /Apache/ y los comandos =mtr= o =tracert=.  
+- *Comprobaciones:* Mostrando la página personalizada de /Apache/ y los comandos =mtr= o =tracert=, reiniciando contenedores...  
 
 * Instrucciones de entrega
 - *Modalidad:* Individual. Solo se admitirá en pareja si así se indica expresamente en clase.
