@@ -172,12 +172,12 @@ export WG_PASS="Asir1234"
 
 mkdir -p ./etc_wireguard
 sudo docker run -d \
-     --name 03-wg-easy \
+  --name 03-wg-easy \
   --hostname 03-wg-easy \
   --cap-add=NET_ADMIN \
   --sysctl net.ipv4.ip_forward=1 \
   --sysctl net.ipv4.conf.all.src_valid_mark=1 \
-  -e WG_HOST=10.1.33.202 \
+  -e WG_HOST=10.231.137.41 \
   -e PASSWORD=secreto \
   -e WG_PORT=51820 \
   -e WG_DEFAULT_ADDRESS=10.8.0.x \
@@ -205,9 +205,11 @@ Se entregará un documento (=PDF=, =ODT=, =DOCX=) con la siguiente información 
 - *Configuración VPN:* Captura del panel web de /wg-easy/ con el cliente creado y/o captura del cliente /WireGuard/ conectado.
 
 El profesor comprobará la práctica el dia indicado en el ordenador del alumno (50%):
-- *Comprobaciones:* Mostrando la página personalizada de /Apache/ y los comandos =mtr= o =tracert=, reiniciando contenedores...  
+- *En el ordenador del alumno:* Mostrando la página personalizada de /Apache/ y los comandos =mtr= o =tracert=, reiniciando contenedores...
+- *En remoto:* Con el fichero de configuración de VPN  
 
 * Instrucciones de entrega
 - *Modalidad:* Individual. Solo se admitirá en pareja si así se indica expresamente en clase.
 - *Lugar de entrega:* Tarea correspondiente a esta práctica en el aula virtual del módulo.
+- *Por entregar:* Documento con la memoria y fichero de configuración de VPN para uso del profesor  
 
