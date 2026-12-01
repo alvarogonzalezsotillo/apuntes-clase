@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
 <head>
-<!-- 2026-11-24 mar 19:05 -->
+<!-- 2026-12-01 mar 12:26 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Cortafuegos (/firewall/)</title>
@@ -514,6 +514,12 @@ Nota: Si no se especifica una tabla, se usa la tabla <code>filter</code>
 <div id="outline-container-org0000016" class="outline-3">
 <h3 id="org0000016"><span class="section-number-3">4.3.</span> Regla y parámetros</h3>
 <div class="outline-text-3" id="text-4-3">
+<div class="org-src-container">
+<pre class="src src-bash"><code>iptable -t TABLA [OPERACION] CADENA [REGLA Y PARAMETROS] [ACCION]
+    <span style="color: #a9bcd47ae6bf;"> </span>   <span style="color: #d6c2bfebaf9b;"> </span>   <span style="color: #df91b5cedeea;"> </span>   <span style="color: #dd9cddf0dfe5;"> </span>   <span style="color: #e861d47aa9bc;"> </span>   <span style="color: #a968d6c2d6c2;"> </span>   <span style="color: #f3ccc03fc13a;"> </span>   <span style="color: #c382ddf0c32f;"> </span>   ====================
+</code></pre>
+</div>
+
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -811,6 +817,7 @@ Listado de todas las reglas
 <ul class="org-ul">
 <li><code>tcpdump</code> o <code>wiresark</code></li>
 <li><code>mtr</code> o <code>tracert</code></li>
+<li><code>nc</code> o <code>socat</code></li>
 </ul></li>
 </ul>
 </div>
@@ -852,7 +859,7 @@ Ejemplo: Los paquetes de <code>INPUT</code> (<code>filter</code>) se envían a <
 </div>
 <div id="postamble" class="status">
 <p class="author">Autor: Álvaro González Sotillo</p>
-<p class="date">Created: 2026-11-24 mar 19:05</p>
+<p class="date">Created: 2026-12-01 mar 12:26</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
