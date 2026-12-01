@@ -84,6 +84,10 @@ iptable -t TABLA [OPERACION] CADENA [REGLA Y PARAMETROS] [ACCION]
 | =-F= | Borra todas las reglas de una tabla         |
 
 ** Regla y parámetros
+#+begin_src bash
+iptable -t TABLA [OPERACION] CADENA [REGLA Y PARAMETROS] [ACCION]
+                                    ====================
+#+end_src
 
 | =-i=      | Interfaz de entrada ( =lo= , =eth0=, ...) |
 | =-o=      | Interfaz de salida                       |
