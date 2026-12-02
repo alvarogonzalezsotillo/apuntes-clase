@@ -37,7 +37,10 @@ El comportamiento será el siguiente:
 - Desde la red =lan= (todos los containers presentes y futuros), se puede acceder a =http= por HTTP y hacer =ping= a la red =servers=.
 - Desde la red =lan=, *solo* =cliente-admin= puede conectarse a =mysql= por el puerto 3306.
 - Cualquier otro tráfico que atraviese el router se descarta y queda registrado en el log.
+- La =lan= puede acceder a =DNS= y =HTTPS= de Internet.  
 - Ningún contenedor de =servers= o =lan= tiene salida directa al exterior: sus rutas por defecto apuntan al router, que es el único paso entre redes.
+- Cuando alguien de la =lan= sin permiso intente acceder a =mysql=, se creará una traza
+- Cuando alguien de la =lan= intente acceder a =HTTP= de Internet, se creará una  traza  
 
 Ejemplos de funcionalidad no permitida
 - Desde =wan= se puede hacer /ping/ a algún container
@@ -117,11 +120,8 @@ digraph{
 
 * Qué se valorará
 
-Se entregará un documento (=PDF=, =ODT= o =DOCX=) con la siguiente información:
-
-- *Despliegue:* comandos utilizados y explicación de qué hace cada =setup.sh= y cuándo se ejecuta.
-- *Claridad y presentación:* pasos ordenados y explicaciones propias.
-- El profesor también realizará una comprobación del funcionamiento en el día indicado.
+- Se entregará un zip con todos los ficheros de la plantilla completados (ficheros =setup.sh=)
+- El profesor también podra realizar una comprobación del funcionamiento en el día indicado.
 
 * Instrucciones de entrega
 

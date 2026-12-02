@@ -230,6 +230,72 @@ iptables -A INPUT -p tcp --dport 80 -m conntrack --ctstate NEW -m limit --limit 
   iptables -A WEB -p tcp --dport 443 -j ACCEPT
   iptables -A INPUT -j WEB
   #+end_src
-  
+
+
+* Ejercicio
+- Crea dos máquinas virtuales
+  - =Router=: Red puente (DHCP) y red interna (=192.168.100.1/24=)
+  - =Worstation=: Red interna (=192.168.100.2/24=)
+- Reglas de /firewall/
+  - El =router= acepta todo el tráfico que llega directamente a él o sale de él
+  - Se permite a la red interna usar DNS y enviar y recibir ICMP
+  - Se permite a la red interna visital páginas por HTTPS
+  - Si la red interna quiere ver alguna página HTTP, verá el servidor web del propio =router=
+  - Lo demás está prohibido  
+
+#+reveal: split    
+
+#+begin_src dot :file ./media/ejercicio01-claude.svg :exports results :cmdline -Tsvg
+graph red {
+    rankdir=LR;
+    compound=true;
+    fontname="Helvetica";
+    node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF"];
+    edge  [fontname="Helvetica", fontsize=10, penwidth=1.6];
+
+    // ───────────── Redes (nodos) ─────────────
+    red_puente  [label="Red puente\n(DHCP)", shape=ellipse, fillcolor="#DCE8F7", color="#5B7DB1"];
+    red_interna [label="Red interna\n192.168.100.0/24", shape=ellipse, fillcolor="#DDF0DD", color="#5E9B5E"];
+
+    // ───────────── VM Router ─────────────
+    subgraph cluster_router {
+        label="VM Router";
+        style="rounded,filled"; fillcolor="#FFF6E5"; color="#D9962B";
+
+        r_anchor [shape=point, style=invis, width=0];
+
+        subgraph cluster_firewall {
+            label="Firewall";
+            style="rounded,filled"; fillcolor="#FDE9E7"; color="#C0504D";
+
+            fw_local [label="INPUT / OUTPUT\nACCEPT: todo el tráfico que\nllega al router o sale de él", fillcolor="#E4F4E4"];
+            fw_fwd   [label="FORWARD (red interna → exterior)\nACCEPT: DNS (53 udp/tcp)\nACCEPT: ICMP (ida y vuelta)\nACCEPT: HTTPS (tcp/443)", fillcolor="#E4F4E4"];
+            fw_nat   [label="NAT PREROUTING\nHTTP (tcp/80) de la red interna\n→ REDIRECT al router", fillcolor="#FFF2CC"];
+            fw_drop  [label="Todo lo demás\nDROP", fillcolor="#F8CBC8"];
+        }
+
+        web [label="Servidor web del router\n(HTTP :80)", shape=component, fillcolor="#FFF2CC"];
+        fw_nat -- web [label="la red interna\nve esta página", color="#D9962B", style=dashed];
+    }
+
+    // ───────────── VM Workstation ─────────────
+    subgraph cluster_workstation {
+        label="VM Workstation";
+        style="rounded,filled"; fillcolor="#EAF6EA"; color="#5E9B5E";
+
+        ws [label="Workstation\ngw: 192.168.100.1", shape=box3d];
+    }
+
+    // ───────────── Enlaces: el nombre de la tarjeta va en el enlace ─────────────
+    r_anchor -- red_puente  [ltail=cluster_router, label="enp0s3\n(DHCP)", dir=none];
+    r_anchor -- red_interna [ltail=cluster_router, label="enp0s8\n192.168.100.1/24"];
+    ws       -- red_interna [label="enp0s3\n192.168.100.2/24"];
+}
+
+#+end_src
+
+#+RESULTS:
+[[file:./media/ejercicio01-claude.svg]]
+
 * Referencias
 #+INCLUDE: "../../../common/footer.org"

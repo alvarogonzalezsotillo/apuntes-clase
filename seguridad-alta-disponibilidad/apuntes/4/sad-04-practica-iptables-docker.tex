@@ -1,4 +1,4 @@
-% Created 2026-11-24 mar 20:09
+% Created 2026-12-02 mié 12:27
 % Intended LaTeX compiler: pdflatex
 \documentclass[a4paper]{article}
 
@@ -55,8 +55,6 @@
 \renewcommand{\includesvg}[2][]{\IfFileExists{#2.pdf}{\originalincludegraphics[#1]{#2.pdf}}{\originalincludegraphics[#1]{#2.svg.pdf}}}
 \usepackage{comment}
 \excludecomment{NOTES}
-
-
 \date{}
 \title{Práctica 04: Cortafuegos con iptables en una topología Docker}
 \hypersetup{
@@ -73,7 +71,7 @@
 
 \captionsetup{font=scriptsize}
 
-\textattachfile{/datos-luks/datos-alvaro/apuntes-clase/seguridad-alta-disponibilidad/apuntes/4/sad-04-practica-iptables-docker.org}{} \vspace{-1em}
+\textattachfile{/home/alvaro/apuntes-clase/seguridad-alta-disponibilidad/apuntes/4/sad-04-practica-iptables-docker.org}{} \vspace{-1em}
 
 
 \setlength{\parindent}{0em}
@@ -152,7 +150,10 @@ El comportamiento será el siguiente:
 \item Desde la red \texttt{lan} (todos los containers presentes y futuros), se puede acceder a \texttt{http} por HTTP y hacer \texttt{ping} a la red \texttt{servers}.
 \item Desde la red \texttt{lan}, \textbf{solo} \texttt{cliente-admin} puede conectarse a \texttt{mysql} por el puerto 3306.
 \item Cualquier otro tráfico que atraviese el router se descarta y queda registrado en el log.
+\item La \texttt{lan} puede acceder a \texttt{DNS} y \texttt{HTTPS} de Internet.
 \item Ningún contenedor de \texttt{servers} o \texttt{lan} tiene salida directa al exterior: sus rutas por defecto apuntan al router, que es el único paso entre redes.
+\item Cuando alguien de la \texttt{lan} sin permiso intente acceder a \texttt{mysql}, se creará una traza
+\item Cuando alguien de la \texttt{lan} intente acceder a \texttt{HTTP} de Internet, se creará una  traza
 \end{itemize}
 
 Ejemplos de funcionalidad no permitida
@@ -179,12 +180,9 @@ Ejemplos de funcionalidad no permitida
 \section{Qué se valorará}
 \label{sec:org0000009}
 
-Se entregará un documento (\texttt{PDF}, \texttt{ODT} o \texttt{DOCX}) con la siguiente información:
-
 \begin{itemize}
-\item \textbf{Despliegue:} comandos utilizados y explicación de qué hace cada \texttt{setup.sh} y cuándo se ejecuta.
-\item \textbf{Claridad y presentación:} pasos ordenados y explicaciones propias.
-\item El profesor también realizará una comprobación del funcionamiento en el día indicado.
+\item Se entregará un zip con todos los ficheros de la plantilla completados (ficheros \texttt{setup.sh})
+\item El profesor también podra realizar una comprobación del funcionamiento en el día indicado.
 \end{itemize}
 \section{Instrucciones de entrega}
 \label{sec:org000000c}
