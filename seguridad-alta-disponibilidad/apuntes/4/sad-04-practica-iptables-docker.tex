@@ -1,4 +1,4 @@
-% Created 2026-12-02 mié 12:27
+% Created 2026-12-09 mié 11:15
 % Intended LaTeX compiler: pdflatex
 \documentclass[a4paper]{article}
 
@@ -55,6 +55,8 @@
 \renewcommand{\includesvg}[2][]{\IfFileExists{#2.pdf}{\originalincludegraphics[#1]{#2.pdf}}{\originalincludegraphics[#1]{#2.svg.pdf}}}
 \usepackage{comment}
 \excludecomment{NOTES}
+
+
 \date{}
 \title{Práctica 04: Cortafuegos con iptables en una topología Docker}
 \hypersetup{
@@ -174,7 +176,7 @@ Ejemplos de funcionalidad no permitida
 \item Máquina virtual con \emph{Docker} y \emph{Docker Compose} instalados, con permisos para construir imágenes, crear redes y modificar \texttt{sysctl}.
 \item Para ver los mensajes de \texttt{iptables -j LOG} hay que desactivar en el host la opción que oculta los logs procedentes de otros espacios de nombres de red:
 \begin{lstlisting}[language=bash,numbers=none]
-  sudo sysctl -w net.netfilter.nf_log_all_netns=0
+  sudo sysctl -w net.netfilter.nf_log_all_netns=1
 \end{lstlisting}
 \end{itemize}
 \section{Qué se valorará}

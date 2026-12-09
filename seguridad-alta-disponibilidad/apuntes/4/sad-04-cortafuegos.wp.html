@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
 <head>
-<!-- 2026-12-02 mié 10:42 -->
+<!-- 2026-12-09 mié 11:15 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Cortafuegos (/firewall/)</title>
@@ -722,6 +722,10 @@ iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW -j DROP
 iptables -A INPUT -p tcp --dport 80 -m conntrack --ctstate NEW -m limit --limit 5/min --limit-burst 10 -j LOG --log-prefix <span style="color: #50a14f;">"HTTP-inicio: "</span>
 </code></pre>
 </div>
+
+<p>
+Nota: En Docker, se necesita "sysctl -w net.netfilter.nf<sub>log</sub><sub>all</sub><sub>netns</sub>=1"
+</p>
 </div>
 </div>
 </div>
@@ -886,7 +890,7 @@ Ejemplo: Los paquetes de <code>INPUT</code> (<code>filter</code>) se envían a <
 </div>
 <div id="postamble" class="status">
 <p class="author">Autor: Álvaro González Sotillo</p>
-<p class="date">Created: 2026-12-02 mié 10:42</p>
+<p class="date">Created: 2026-12-09 mié 11:15</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

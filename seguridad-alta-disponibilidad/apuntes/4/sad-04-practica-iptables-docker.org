@@ -114,7 +114,7 @@ digraph{
 - Máquina virtual con /Docker/ y /Docker Compose/ instalados, con permisos para construir imágenes, crear redes y modificar =sysctl=.
 - Para ver los mensajes de =iptables -j LOG= hay que desactivar en el host la opción que oculta los logs procedentes de otros espacios de nombres de red:
   #+begin_src bash
-  sudo sysctl -w net.netfilter.nf_log_all_netns=0
+  sudo sysctl -w net.netfilter.nf_log_all_netns=1
   #+end_src
 
 
