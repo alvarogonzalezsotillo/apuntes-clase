@@ -36,21 +36,23 @@ El comportamiento será el siguiente:
 - Desde la red =wan= se puede acceder al servidor /HTTP/, en el puerto 80 del host.
 - Desde la red =lan= (todos los containers presentes y futuros), se puede acceder a =http= por HTTP y hacer =ping= a la red =servers=.
 - Desde la red =lan=, *solo* =cliente-admin= puede conectarse a =mysql= por el puerto 3306.
-- Cualquier otro tráfico que atraviese el /router/ se descarta y queda registrado en el log.
 - Ningún contenedor de =servers= o =lan= tiene salida directa al exterior: sus rutas por defecto apuntan al /router/, que es el único paso entre redes.
-
-Ejemplos de funcionalidad no permitida
-- Desde =wan= se puede hacer /ping/ a algún container
-- Los servidores pueden hacer /ping/ a ordenadores de otra red
-- Algún tráfico =icmp=, aparte de los /ping/ permitidos  
+- Los paquetes no permitidos crearán una traza (/log/). 
 
 #+latex: \begin{Aviso}[Funcionalidad añadida]
 - El host con docker tendrá la dirección =172.16.100.N=, siendo =N= el número de ordenador de clase
-- =cliente-admin= puede acceder a Internet a través del /router/.
+- =cliente-admin= puede acceder a Internet a través del /router/:
   - Puede hacer /ping/
   - Puede acceder a servidores =https= (puerto por defecto)
   - Puede acceder a servidores =ssh= (puerto por defecto)  
 #+latex: \end{Aviso}
+
+
+Ejemplos de funcionalidad no permitida
+- Desde =wan= se puede hacer /ping/ a contenedores de la =lan= o Internet
+- Los servidores pueden hacer /ping/ a ordenadores de otra red
+- Algún tráfico =icmp=, aparte de los /ping/ permitidos  
+
 
     
 
@@ -121,17 +123,14 @@ digraph{
 - Máquina virtual con /Docker/ y /Docker Compose/ instalados, con permisos para construir imágenes, crear redes y modificar =sysctl=.
 - Para ver los mensajes de =iptables -j LOG= hay que desactivar en el host la opción que oculta los logs procedentes de otros espacios de nombres de red:
   #+begin_src bash
-  sudo sysctl -w net.netfilter.nf_log_all_netns=0
+  sudo sysctl -w net.netfilter.nf_log_all_netns=1
   #+end_src
 
 
 * Qué se valorará
 
-Se entregará un documento (=PDF=, =ODT= o =DOCX=) con la siguiente información:
-
-- *Despliegue:* comandos utilizados y explicación de qué hace cada =setup.sh= y cuándo se ejecuta.
-- *Claridad y presentación:* pasos ordenados y explicaciones propias.
-- El profesor también realizará una comprobación del funcionamiento en el día indicado.
+- Se entregará un zip con todos los ficheros de la plantilla completados (ficheros =setup.sh=)
+- El profesor también podra realizar una comprobación del funcionamiento en el día indicado.
 
 * Instrucciones de entrega
 

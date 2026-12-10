@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
 <head>
-<!-- 2026-12-01 mar 12:26 -->
+<!-- 2026-12-09 mié 11:15 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Cortafuegos (/firewall/)</title>
@@ -218,7 +218,8 @@
 <li><a href="#org0000028">5. <code>conntrack</code></a></li>
 <li><a href="#org000002b">6. Herramientas para depuración de reglas</a></li>
 <li><a href="#org000002e">7. Cadenas definidas por el usuario</a></li>
-<li><a href="#org0000031">8. Referencias</a></li>
+<li><a href="#org0000033">8. Ejercicio</a></li>
+<li><a href="#org0000036">9. Referencias</a></li>
 </ul>
 </div>
 </div>
@@ -721,6 +722,10 @@ iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW -j DROP
 iptables -A INPUT -p tcp --dport 80 -m conntrack --ctstate NEW -m limit --limit 5/min --limit-burst 10 -j LOG --log-prefix <span style="color: #50a14f;">"HTTP-inicio: "</span>
 </code></pre>
 </div>
+
+<p>
+Nota: En Docker, se necesita "sysctl -w net.netfilter.nf<sub>log</sub><sub>all</sub><sub>netns</sub>=1"
+</p>
 </div>
 </div>
 </div>
@@ -841,9 +846,35 @@ Ejemplo: Los paquetes de <code>INPUT</code> (<code>filter</code>) se envían a <
 </ul>
 </div>
 </div>
-<div id="outline-container-org0000031" class="outline-2">
-<h2 id="org0000031"><span class="section-number-2">8.</span> Referencias</h2>
+<div id="outline-container-org0000033" class="outline-2">
+<h2 id="org0000033"><span class="section-number-2">8.</span> Ejercicio</h2>
 <div class="outline-text-2" id="text-8">
+<ul class="org-ul">
+<li>Crea dos máquinas virtuales
+<ul class="org-ul">
+<li><code>Router</code>: Red puente (DHCP) y red interna (<code>192.168.100.1/24</code>)</li>
+<li><code>Worstation</code>: Red interna (<code>192.168.100.2/24</code>)</li>
+</ul></li>
+<li>Reglas de <i>firewall</i>
+<ul class="org-ul">
+<li>El <code>router</code> acepta todo el tráfico que llega directamente a él o sale de él</li>
+<li>Se permite a la red interna usar DNS y enviar y recibir ICMP</li>
+<li>Se permite a la red interna visital páginas por HTTPS</li>
+<li>Si la red interna quiere ver alguna página HTTP, verá el servidor web del propio <code>router</code></li>
+<li>Lo demás está prohibido</li>
+</ul></li>
+</ul>
+
+
+<div id="org0000031" class="figure">
+<p><img src="./media/ejercicio01-claude.svg" alt="ejercicio01-claude.svg" class="org-svg" />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org0000036" class="outline-2">
+<h2 id="org0000036"><span class="section-number-2">9.</span> Referencias</h2>
+<div class="outline-text-2" id="text-9">
 <ul class="org-ul">
 <li>Formatos:
 <ul class="org-ul">
@@ -859,7 +890,7 @@ Ejemplo: Los paquetes de <code>INPUT</code> (<code>filter</code>) se envían a <
 </div>
 <div id="postamble" class="status">
 <p class="author">Autor: Álvaro González Sotillo</p>
-<p class="date">Created: 2026-12-01 mar 12:26</p>
+<p class="date">Created: 2026-12-09 mié 11:15</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Generated on 2026-12-01 mar 12:26 -->
+<!-- Generated on 2026-12-09 mié 11:15 -->
 <meta charset="utf-8"/>
 <title>Cortafuegos (<i>firewall</i>)</title>
 <meta name="author" content="Álvaro González Sotillo"/>
@@ -444,7 +444,7 @@ div.figure, caption.t-bottom{
 <div class="reveal">
 <div class="slides">
 <section id="sec-title-slide">
-<h1 class="title">Cortafuegos (<i>firewall</i>)</h1><h2 class="author">Álvaro González Sotillo</h2><p class="date">Created: 2026-12-01 mar 12:26</p>
+<h1 class="title">Cortafuegos (<i>firewall</i>)</h1><h2 class="author">Álvaro González Sotillo</h2><p class="date">Created: 2026-12-09 mié 11:15</p>
 </section>
 <section id="table-of-contents-section">
 <div id="table-of-contents" role="doc-toc">
@@ -458,7 +458,8 @@ div.figure, caption.t-bottom{
 <li><a href="#/slide-5">5. <code>conntrack</code></a></li>
 <li><a href="#/slide-6">6. Herramientas para depuración de reglas</a></li>
 <li><a href="#/slide-7">7. Cadenas definidas por el usuario</a></li>
-<li><a href="#/slide-8">8. Referencias</a></li>
+<li><a href="#/slide-8">8. Ejercicio</a></li>
+<li><a href="#/slide-9">9. Referencias</a></li>
 </ul>
 </div>
 </div>
@@ -1715,6 +1716,10 @@ iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW -j DROP
 iptables -A INPUT -p tcp --dport 80 -m conntrack --ctstate NEW -m limit --limit 5/min --limit-burst 10 -j LOG --log-prefix "HTTP-inicio: "
 </code></pre>
 </div>
+
+<p>
+Nota: En Docker, se necesita "sysctl -w net.netfilter.nf<sub>log</sub><sub>all</sub><sub>netns</sub>=1"
+</p>
 <div class="slide-footer"></div>
 </section>
 </section>
@@ -1847,7 +1852,156 @@ Ejemplo: Los paquetes de <code>INPUT</code> (<code>filter</code>) se envían a <
 </section>
 <section>
 <section id="slide-8">
-<h2 id="8"><span class="section-number-2">8.</span> Referencias</h2>
+<h2 id="8"><span class="section-number-2">8.</span> Ejercicio</h2>
+<ul>
+<li>Crea dos máquinas virtuales
+<ul>
+<li><code>Router</code>: Red puente (DHCP) y red interna (<code>192.168.100.1/24</code>)</li>
+<li><code>Worstation</code>: Red interna (<code>192.168.100.2/24</code>)</li>
+
+</ul></li>
+<li>Reglas de <i>firewall</i>
+<ul>
+<li>El <code>router</code> acepta todo el tráfico que llega directamente a él o sale de él</li>
+<li>Se permite a la red interna usar DNS y enviar y recibir ICMP</li>
+<li>Se permite a la red interna visital páginas por HTTPS</li>
+<li>Si la red interna quiere ver alguna página HTTP, verá el servidor web del propio <code>router</code></li>
+<li>Lo demás está prohibido</li>
+
+</ul></li>
+
+</ul>
+
+<div class="slide-footer"></div>
+</section>
+<section>
+
+
+<div id="org0000001" class="figure">
+<p><svg width="481pt" height="475pt"
+ viewBox="0.00 0.00 481.00 475.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 471)">
+<title>red</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-471 476.59,-471 476.59,4 -4,4"/>
+<g id="clust1" class="cluster">
+<title>cluster_router</title>
+<path fill="#fff6e5" stroke="#d9962b" d="M20,-145C20,-145 452.59,-145 452.59,-145 458.59,-145 464.59,-151 464.59,-157 464.59,-157 464.59,-447 464.59,-447 464.59,-453 458.59,-459 452.59,-459 452.59,-459 20,-459 20,-459 14,-459 8,-453 8,-447 8,-447 8,-157 8,-157 8,-151 14,-145 20,-145"/>
+<text xml:space="preserve" text-anchor="middle" x="236.29" y="-441.7" font-family="Helvetica,sans-Serif" font-size="14.00">VM Router</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_firewall</title>
+<path fill="#fde9e7" stroke="#c0504d" d="M28,-163C28,-163 207,-163 207,-163 213,-163 219,-169 219,-175 219,-175 219,-416 219,-416 219,-422 213,-428 207,-428 207,-428 28,-428 28,-428 22,-428 16,-422 16,-416 16,-416 16,-175 16,-175 16,-169 22,-163 28,-163"/>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-410.7" font-family="Helvetica,sans-Serif" font-size="14.00">Firewall</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_workstation</title>
+<path fill="#eaf6ea" stroke="#5e9b5e" d="M69.25,-8C69.25,-8 165.75,-8 165.75,-8 171.75,-8 177.75,-14 177.75,-20 177.75,-20 177.75,-71 177.75,-71 177.75,-77 171.75,-83 165.75,-83 165.75,-83 69.25,-83 69.25,-83 63.25,-83 57.25,-77 57.25,-71 57.25,-71 57.25,-20 57.25,-20 57.25,-14 63.25,-8 69.25,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-65.7" font-family="Helvetica,sans-Serif" font-size="14.00">VM Workstation</text>
+</g>
+<!-- red_puente -->
+<g id="node1" class="node">
+<title>red_puente</title>
+<ellipse fill="#dce8f7" stroke="#5b7db1" cx="392.71" cy="-115" rx="50.56" ry="21.57"/>
+<text xml:space="preserve" text-anchor="middle" x="392.71" y="-115.8" font-family="Helvetica,sans-Serif" font-size="11.00">Red puente</text>
+<text xml:space="preserve" text-anchor="middle" x="392.71" y="-104.55" font-family="Helvetica,sans-Serif" font-size="11.00">(DHCP)</text>
+</g>
+<!-- red_interna -->
+<g id="node2" class="node">
+<title>red_interna</title>
+<ellipse fill="#ddf0dd" stroke="#5e9b5e" cx="392.71" cy="-41" rx="70.71" ry="21.57"/>
+<text xml:space="preserve" text-anchor="middle" x="392.71" y="-41.8" font-family="Helvetica,sans-Serif" font-size="11.00">Red interna</text>
+<text xml:space="preserve" text-anchor="middle" x="392.71" y="-30.55" font-family="Helvetica,sans-Serif" font-size="11.00">192.168.100.0/24</text>
+</g>
+<!-- r_anchor -->
+<!-- r_anchor&#45;&#45;red_puente -->
+<g id="edge2" class="edge">
+<title>r_anchor&#45;&#45;red_puente</title>
+<path fill="none" stroke="black" stroke-width="1.6" d="M176,-145C225.94,-138.06 297.4,-128.12 344.16,-121.61"/>
+<text xml:space="preserve" text-anchor="middle" x="266.5" y="-148.9" font-family="Helvetica,sans-Serif" font-size="10.00">enp0s3</text>
+<text xml:space="preserve" text-anchor="middle" x="266.5" y="-138.4" font-family="Helvetica,sans-Serif" font-size="10.00">(DHCP)</text>
+</g>
+<!-- r_anchor&#45;&#45;red_interna -->
+<g id="edge3" class="edge">
+<title>r_anchor&#45;&#45;red_interna</title>
+<path fill="none" stroke="black" stroke-width="1.6" d="M134.83,-145C156.25,-134.62 195.09,-116.16 229,-102 267.84,-85.78 312.66,-69.13 345.42,-57.33"/>
+<text xml:space="preserve" text-anchor="middle" x="266.5" y="-113.5" font-family="Helvetica,sans-Serif" font-size="10.00">enp0s8</text>
+<text xml:space="preserve" text-anchor="middle" x="266.5" y="-103" font-family="Helvetica,sans-Serif" font-size="10.00">192.168.100.1/24</text>
+</g>
+<!-- fw_local -->
+<g id="node4" class="node">
+<title>fw_local</title>
+<path fill="#e4f4e4" stroke="black" d="M181,-212.88C181,-212.88 54,-212.88 54,-212.88 48,-212.88 42,-206.88 42,-200.88 42,-200.88 42,-183.12 42,-183.12 42,-177.12 48,-171.12 54,-171.12 54,-171.12 181,-171.12 181,-171.12 187,-171.12 193,-177.12 193,-183.12 193,-183.12 193,-200.88 193,-200.88 193,-206.88 187,-212.88 181,-212.88"/>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-198.43" font-family="Helvetica,sans-Serif" font-size="11.00">INPUT / OUTPUT</text>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-187.18" font-family="Helvetica,sans-Serif" font-size="11.00">ACCEPT: todo el tráfico que</text>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-175.93" font-family="Helvetica,sans-Serif" font-size="11.00">llega al router o sale de él</text>
+</g>
+<!-- fw_fwd -->
+<g id="node5" class="node">
+<title>fw_fwd</title>
+<path fill="#e4f4e4" stroke="black" d="M199,-283.5C199,-283.5 36,-283.5 36,-283.5 30,-283.5 24,-277.5 24,-271.5 24,-271.5 24,-242.5 24,-242.5 24,-236.5 30,-230.5 36,-230.5 36,-230.5 199,-230.5 199,-230.5 205,-230.5 211,-236.5 211,-242.5 211,-242.5 211,-271.5 211,-271.5 211,-277.5 205,-283.5 199,-283.5"/>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-269.05" font-family="Helvetica,sans-Serif" font-size="11.00">FORWARD (red interna → exterior)</text>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-257.8" font-family="Helvetica,sans-Serif" font-size="11.00">ACCEPT: DNS (53 udp/tcp)</text>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-246.55" font-family="Helvetica,sans-Serif" font-size="11.00">ACCEPT: ICMP (ida y vuelta)</text>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-235.3" font-family="Helvetica,sans-Serif" font-size="11.00">ACCEPT: HTTPS (tcp/443)</text>
+</g>
+<!-- fw_nat -->
+<g id="node6" class="node">
+<title>fw_nat</title>
+<path fill="#fff2cc" stroke="black" d="M188.12,-342.88C188.12,-342.88 46.88,-342.88 46.88,-342.88 40.88,-342.88 34.88,-336.88 34.88,-330.88 34.88,-330.88 34.88,-313.12 34.88,-313.12 34.88,-307.12 40.88,-301.12 46.88,-301.12 46.88,-301.12 188.12,-301.12 188.12,-301.12 194.12,-301.12 200.12,-307.12 200.12,-313.12 200.12,-313.12 200.12,-330.88 200.12,-330.88 200.12,-336.88 194.12,-342.88 188.12,-342.88"/>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-328.43" font-family="Helvetica,sans-Serif" font-size="11.00">NAT PREROUTING</text>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-317.18" font-family="Helvetica,sans-Serif" font-size="11.00">HTTP (tcp/80) de la red interna</text>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-305.93" font-family="Helvetica,sans-Serif" font-size="11.00">→ REDIRECT al router</text>
+</g>
+<!-- web -->
+<g id="node8" class="node">
+<title>web</title>
+<polygon fill="#fff2cc" stroke="black" points="456.59,-340 328.84,-340 328.84,-336 324.84,-336 324.84,-332 328.84,-332 328.84,-312 324.84,-312 324.84,-308 328.84,-308 328.84,-304 456.59,-304 456.59,-340"/>
+<polyline fill="none" stroke="black" points="328.84,-336 332.84,-336 332.84,-332 328.84,-332"/>
+<polyline fill="none" stroke="black" points="328.84,-312 332.84,-312 332.84,-308 328.84,-308"/>
+<text xml:space="preserve" text-anchor="middle" x="392.71" y="-322.8" font-family="Helvetica,sans-Serif" font-size="11.00">Servidor web del router</text>
+<text xml:space="preserve" text-anchor="middle" x="392.71" y="-311.55" font-family="Helvetica,sans-Serif" font-size="11.00">(HTTP :80)</text>
+</g>
+<!-- fw_nat&#45;&#45;web -->
+<g id="edge1" class="edge">
+<title>fw_nat&#45;&#45;web</title>
+<path fill="none" stroke="#d9962b" stroke-width="1.6" stroke-dasharray="5,2" d="M200.47,-322C241.5,-322 290.39,-322 328.47,-322"/>
+<text xml:space="preserve" text-anchor="middle" x="266.5" y="-333.5" font-family="Helvetica,sans-Serif" font-size="10.00">la red interna</text>
+<text xml:space="preserve" text-anchor="middle" x="266.5" y="-323" font-family="Helvetica,sans-Serif" font-size="10.00">ve esta página</text>
+</g>
+<!-- fw_drop -->
+<g id="node7" class="node">
+<title>fw_drop</title>
+<path fill="#f8cbc8" stroke="black" d="M148.75,-397C148.75,-397 86.25,-397 86.25,-397 80.25,-397 74.25,-391 74.25,-385 74.25,-385 74.25,-373 74.25,-373 74.25,-367 80.25,-361 86.25,-361 86.25,-361 148.75,-361 148.75,-361 154.75,-361 160.75,-367 160.75,-373 160.75,-373 160.75,-385 160.75,-385 160.75,-391 154.75,-397 148.75,-397"/>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-379.8" font-family="Helvetica,sans-Serif" font-size="11.00">Todo lo demás</text>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-368.55" font-family="Helvetica,sans-Serif" font-size="11.00">DROP</text>
+</g>
+<!-- ws -->
+<g id="node9" class="node">
+<title>ws</title>
+<polygon fill="#ffffff" stroke="black" points="169.75,-52 69.25,-52 65.25,-48 65.25,-16 165.75,-16 169.75,-20 169.75,-52"/>
+<polyline fill="none" stroke="black" points="165.75,-48 65.25,-48"/>
+<polyline fill="none" stroke="black" points="165.75,-48 165.75,-16"/>
+<polyline fill="none" stroke="black" points="165.75,-48 169.75,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-34.8" font-family="Helvetica,sans-Serif" font-size="11.00">Workstation</text>
+<text xml:space="preserve" text-anchor="middle" x="117.5" y="-23.55" font-family="Helvetica,sans-Serif" font-size="11.00">gw: 192.168.100.1</text>
+</g>
+<!-- ws&#45;&#45;red_interna -->
+<g id="edge4" class="edge">
+<title>ws&#45;&#45;red_interna</title>
+<path fill="none" stroke="black" stroke-width="1.6" d="M170.09,-33.41C207.32,-33.19 258.78,-33.33 304,-35 310.41,-35.24 317.07,-35.56 323.74,-35.93"/>
+<text xml:space="preserve" text-anchor="middle" x="266.5" y="-46.5" font-family="Helvetica,sans-Serif" font-size="10.00">enp0s3</text>
+<text xml:space="preserve" text-anchor="middle" x="266.5" y="-36" font-family="Helvetica,sans-Serif" font-size="10.00">192.168.100.2/24</text>
+</g>
+</g>
+</svg>
+</p>
+</div>
+<div class="slide-footer"></div>
+</section>
+</section>
+<section>
+<section id="slide-9">
+<h2 id="9"><span class="section-number-2">9.</span> Referencias</h2>
 <ul>
 <li>Formatos:
 <ul>
