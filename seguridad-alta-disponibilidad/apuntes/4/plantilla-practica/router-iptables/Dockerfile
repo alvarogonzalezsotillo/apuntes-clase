@@ -14,4 +14,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tcpdump \
     traceroute \
     procps \
+    netcat-openbsd \
     && rm -rf /var/lib/apt/lists/*

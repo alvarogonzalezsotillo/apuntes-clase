@@ -11,4 +11,5 @@ RUN apk add --no-cache \
     wget \
     tcpdump \
     traceroute \
+    netcat-openbsd \
     procps
