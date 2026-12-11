@@ -44,7 +44,8 @@ El comportamiento será el siguiente:
 - =cliente-admin= puede acceder a Internet a través del /router/:
   - Puede hacer /ping/
   - Puede acceder a servidores =https= (puerto por defecto)
-  - Puede acceder a servidores =ssh= (puerto por defecto)  
+  - Puede acceder a servidores =ssh= (puerto por defecto)
+  - Necesita, por tanto, acceso a DNS   
 #+latex: \end{Aviso}
 
 
