@@ -1,4 +1,4 @@
-% Created 2026-12-10 jue 21:53
+% Created 2026-12-11 vie 08:24
 % Intended LaTeX compiler: pdflatex
 \documentclass[a4paper]{article}
 
@@ -73,7 +73,7 @@
 
 \captionsetup{font=scriptsize}
 
-\textattachfile{/datos-luks/datos-alvaro/apuntes-clase/seguridad-alta-disponibilidad/apuntes/4/sad-04-practica-iptables-docker.org}{} \vspace{-1em}
+\textattachfile{/home/alvaro/apuntes-clase/seguridad-alta-disponibilidad/apuntes/4/sad-04-practica-iptables-docker.org}{} \vspace{-1em}
 
 
 \setlength{\parindent}{0em}
@@ -151,21 +151,14 @@ El comportamiento será el siguiente:
 \item Desde la red \texttt{wan} se puede acceder al servidor \emph{HTTP}, en el puerto 80 del host.
 \item Desde la red \texttt{lan} (todos los containers presentes y futuros), se puede acceder a \texttt{http} por HTTP y hacer \texttt{ping} a la red \texttt{servers}.
 \item Desde la red \texttt{lan}, \textbf{solo} \texttt{cliente-admin} puede conectarse a \texttt{mysql} por el puerto 3306.
-\item Cualquier otro tráfico que atraviese el \emph{router} se descarta y queda registrado en el log.
 \item Ningún contenedor de \texttt{servers} o \texttt{lan} tiene salida directa al exterior: sus rutas por defecto apuntan al \emph{router}, que es el único paso entre redes.
-\end{itemize}
-
-Ejemplos de funcionalidad no permitida
-\begin{itemize}
-\item Desde \texttt{wan} se puede hacer \emph{ping} a algún container
-\item Los servidores pueden hacer \emph{ping} a ordenadores de otra red
-\item Algún tráfico \texttt{icmp}, aparte de los \emph{ping} permitidos
+\item Los paquetes no permitidos crearán una traza (\emph{log}).
 \end{itemize}
 
 \begin{Aviso}[Funcionalidad añadida]
 \begin{itemize}
 \item El host con docker tendrá la dirección \texttt{172.16.100.N}, siendo \texttt{N} el número de ordenador de clase
-\item \texttt{cliente-admin} puede acceder a Internet a través del \emph{router}.
+\item \texttt{cliente-admin} puede acceder a Internet a través del \emph{router}:
 \begin{itemize}
 \item Puede hacer \emph{ping}
 \item Puede acceder a servidores \texttt{https} (puerto por defecto)
@@ -173,6 +166,15 @@ Ejemplos de funcionalidad no permitida
 \end{itemize}
 \end{itemize}
 \end{Aviso}
+
+
+Ejemplos de funcionalidad no permitida
+\begin{itemize}
+\item Desde \texttt{wan} se puede hacer \emph{ping} a contenedores de la \texttt{lan} o Internet
+\item Los servidores pueden hacer \emph{ping} a ordenadores de otra red
+\item Algún tráfico \texttt{icmp}, aparte de los \emph{ping} permitidos
+\end{itemize}
+
 
 
 
@@ -187,18 +189,15 @@ Ejemplos de funcionalidad no permitida
 \item Máquina virtual con \emph{Docker} y \emph{Docker Compose} instalados, con permisos para construir imágenes, crear redes y modificar \texttt{sysctl}.
 \item Para ver los mensajes de \texttt{iptables -j LOG} hay que desactivar en el host la opción que oculta los logs procedentes de otros espacios de nombres de red:
 \begin{lstlisting}[language=bash,numbers=none]
-  sudo sysctl -w net.netfilter.nf_log_all_netns=0
+  sudo sysctl -w net.netfilter.nf_log_all_netns=1
 \end{lstlisting}
 \end{itemize}
 \section{Qué se valorará}
 \label{sec:org0000009}
 
-Se entregará un documento (\texttt{PDF}, \texttt{ODT} o \texttt{DOCX}) con la siguiente información:
-
 \begin{itemize}
-\item \textbf{Despliegue:} comandos utilizados y explicación de qué hace cada \texttt{setup.sh} y cuándo se ejecuta.
-\item \textbf{Claridad y presentación:} pasos ordenados y explicaciones propias.
-\item El profesor también realizará una comprobación del funcionamiento en el día indicado.
+\item Se entregará un zip con todos los ficheros de la plantilla completados (ficheros \texttt{setup.sh})
+\item El profesor también podra realizar una comprobación del funcionamiento en el día indicado.
 \end{itemize}
 \section{Instrucciones de entrega}
 \label{sec:org000000c}
