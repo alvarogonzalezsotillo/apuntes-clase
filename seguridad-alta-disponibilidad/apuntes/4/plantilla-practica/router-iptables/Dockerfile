@@ -16,4 +16,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     netcat-openbsd \
     procps \
     netcat-openbsd \
+    dnsutils \
     && rm -rf /var/lib/apt/lists/*

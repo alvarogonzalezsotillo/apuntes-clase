@@ -11,7 +11,7 @@ services:
     sysctls:
       net.ipv4.ip_forward: "1"
     ports:
-      - "80:80"
+      - "80:80"      
     networks:
       servers:
         interface_name: eth0
@@ -77,6 +77,8 @@ services:
     networks:
       lan:
         ipv4_address: ${CLIENTE_ADMIN_IP}
+    dns:
+      - 8.8.8.8
     extra_hosts:
       - "http:${HTTP_IP}"
       - "mysql:${MYSQL_IP}"

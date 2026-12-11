@@ -13,4 +13,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     traceroute \
     netcat-openbsd \
     procps \
+    dnsutils \
     && rm -rf /var/lib/apt/lists/*
